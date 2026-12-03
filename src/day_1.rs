@@ -19,7 +19,10 @@ pub fn day_1() {
         }
     }
     let mut counted_numbers: Vec<(usize, usize)> = map.into_iter().collect();
-    println!("innitial numbers: {:?}", counted_numbers);
     counted_numbers.sort_by_key(|x| Reverse(x.1));
-    println!("sorted numbers: {:?}", counted_numbers);
+    let mut acc = 1;
+    for i in 0..3 {
+        acc *= counted_numbers[i].0
+    }
+    println!("{acc}");
 }
