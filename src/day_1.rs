@@ -1,22 +1,19 @@
 use std::{cmp::Reverse, collections::HashMap, collections::hash_map::*, fs::read_to_string};
 
-fn read_input() -> Vec<usize> {
-    read_to_string("input/1.txt")
-        .unwrap()
+pub fn day_1(input: String) {
+    println!("part 1:");
+    solve(false, &input);
+    println!("part 2:");
+    solve(true, &input);
+}
+
+fn solve(is_part_two: bool, input: &String) {
+    let input: Vec<usize> = input
+        .clone()
         .lines()
         .map(|x| x.parse::<usize>().unwrap())
-        .collect()
-}
+        .collect();
 
-pub fn day_1() {
-    println!("part 1:");
-    solve(false);
-    println!("part 2:");
-    solve(true);
-}
-
-fn solve(is_part_two: bool) {
-    let input = read_input();
     let mut map: HashMap<usize, usize> = HashMap::new();
     for number in input {
         if let Entry::Vacant(e) = map.entry(number) {
